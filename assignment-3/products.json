@@ -1,0 +1,10 @@
+[
+  {"id":"palette","section":"new","name":"BRONZE FILTER PALETTE","price":53,"image":"BRONZE-FILTER-PALETTE_PDP_PACKSHOTS_FINAL_LIGHT.webp","link":"product.html","badge":"NEW","rating":5,"reviews":80,"swatches":["#a8714c","#a96a4c","#7d4634","#6b3b2a","#7b4a40"]},
+  {"id":"brush","section":"new","name":"BRONZER AND CONTOUR BRUSH","price":31,"image":"BRONZING-CONTOUR-BRUSH_PDP_FINAL_PACKSHOT.webp","link":"product-brush.html","badge":"ONLINE EXCLUSIVE","rating":5,"reviews":19},
+  {"id":"easy-bake-duo","section":"new","name":"EASY BAKE DUO ULTRA SNATCHED","price":45,"image":"ULTRA-SNATCHED-COLLECTION-PACKSHOT_PINKUBE.webp","link":"#","badge":"NEW","rating":5,"reviews":14,"swatches":["https://hudabeauty.com/cdn/shop/files/EB-DUO-SWATCHES_CHERRY-LILAC.webp?v=1787824016&width=48","https://hudabeauty.com/cdn/shop/files/EB-DUO-SWATCHES_PINK-UBE.webp?v=1787824016&width=48"]},
+  {"id":"pressed-powder","section":"new","name":"EASY BAKE PRESSED POWDER","price":43,"image":"ULTRA-SNATCHED-COLLECTION-PACKSHOT_PINK-VELVET-COOKIE.webp","link":"#","badge":"NEW","rating":4.8,"reviews":727,"swatches":["#e8b4d8","#e5a5a8","#fbf8f2","#fbdcdc","#fdebd2","#fddfcf","+"]},
+  {"id":"duo-kit","section":"kits","name":"BRONZE & CONTOUR DUO","price":75.6,"oldPrice":84,"savePill":"SAVE 10%","image":"https://hudabeauty.com/cdn/shop/files/BRONZE-KITS_BRONZE-CONTOUR-DUO.webp?v=1790800059&width=600","link":"#","badge":"LIMITED EDITION","rating":5,"reviews":104},
+  {"id":"sunkissed-kit","section":"kits","name":"THE SUNKISSED KIT","price":99.9,"oldPrice":111,"savePill":"SAVE 10%","image":"https://hudabeauty.com/cdn/shop/files/BRONZE-KITS_THE-SUNKISSED-KIT.webp?v=1790800134&width=600","link":"#","badge":"LIMITED EDITION","rating":4.9,"reviews":1855},
+  {"id":"blush-kit","section":"kits","name":"BRONZE, BLUSH & BRUSH KIT","price":118.8,"oldPrice":132,"savePill":"SAVE 10%","image":"bronze-blush-kit.webp","link":"#","badge":"LIMITED EDITION","rating":5,"reviews":784},
+  {"id":"lip-cheek-kit","section":"kits","name":"LIP & CHEEK KIT BLUSHED NUDES SET","price":59,"value":77,"image":"lip-cheek-kit.webp","link":"#","badge":"NEW","rating":5,"reviews":4}
+]

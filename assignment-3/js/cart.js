@@ -1,4 +1,4 @@
-// Loaded on every page: cart state, header badge, Add to Bag buttons
+// Loaded on every page: cart state, header badge, mini cart, Add to Bag buttons
 const CART_KEY = 'hb-cart';
 const MAX_QTY = 4; // per product (midterm rule)
 
@@ -16,6 +16,7 @@ function readCart() {
 function saveCart() {
     localStorage.setItem(CART_KEY, JSON.stringify(cart));
     updateBadge();
+    renderMiniCart();
 }
 
 const money = amount => `$${amount.toFixed(2)}`;
@@ -46,6 +47,74 @@ async function loadProducts() {
     return response.json();
 }
 
+// ----- Mini cart (from the midterm) -----
+const bagLink = document.querySelector('.fa-bag-shopping').closest('a');
+document.getElementById('miniCart')?.remove(); // drop any old copy in the HTML
+
+let cartWrap = bagLink.closest('.cart-wrap');
+if (!cartWrap) {
+    cartWrap = document.createElement('div');
+    cartWrap.className = 'cart-wrap';
+    bagLink.before(cartWrap);
+    cartWrap.append(bagLink);
+}
+bagLink.classList.add('cart-link');
+if (!document.getElementById('cartBadge')) {
+    bagLink.insertAdjacentHTML('beforeend', '<span id="cartBadge" class="cart-badge" hidden>0</span>');
+}
+
+cartWrap.insertAdjacentHTML('beforeend', `
+    <div id="miniCart" class="mini-cart" hidden>
+        <h4>Your bag</h4>
+        <ul></ul>
+        <p class="cart-total">Total: <strong></strong></p>
+        <a href="checkout.html" class="cart-checkout">CHECKOUT</a>
+        <a href="cart.html" style="display:block; margin-top:8px; text-align:center; color:#000; text-decoration:underline">View / edit bag</a>
+    </div>`);
+
+const miniCart = document.getElementById('miniCart');
+let miniProducts = [];
+
+function renderMiniCart() {
+    const lines = cart
+        .map(({ id, qty }) => {
+            const product = miniProducts.find(p => p.id === id);
+            return product && { ...product, qty };
+        })
+        .filter(Boolean);
+
+    miniCart.querySelector('ul').innerHTML = lines.length
+        ? lines.map(({ id, name, price, qty }) => `
+            <li>
+                <span class="item-name">${name} × ${qty}</span>
+                <span>${money(price * qty)}</span>
+                <button type="button" class="remove-btn" data-mini-remove="${id}">Remove</button>
+            </li>`).join('')
+        : '<li>Your bag is empty.</li>';
+
+    const total = lines.reduce((sum, { price, qty }) => sum + price * qty, 0);
+    miniCart.querySelector('.cart-total strong').textContent = money(total);
+}
+
+bagLink.addEventListener('click', event => {
+    event.preventDefault();
+    miniCart.hidden = !miniCart.hidden;
+});
+
+miniCart.addEventListener('click', event => {
+    const button = event.target.closest('[data-mini-remove]');
+    if (!button) return;
+    setQty(button.dataset.miniRemove, 0);
+    if (typeof renderCart === 'function') renderCart(); // keeps cart.html in step
+});
+
+loadProducts()
+    .then(products => {
+        miniProducts = products;
+        renderMiniCart();
+    })
+    .catch(error => console.error(error));
+
 // One listener handles every button, including cards created later from JSON
 document.addEventListener('click', event => {
     // - / + on the product pages
@@ -74,7 +143,7 @@ document.addEventListener('click', event => {
     setTimeout(() => { button.textContent = button.dataset.label; }, 1000);
 });
 
-// Collapse the header on scroll (style.css already has the .scrolled styles)
+// Collapse the header on scroll
 const header = document.querySelector('.top-header');
 window.addEventListener('scroll', () => {
     if (window.scrollY > 120) header.classList.add('scrolled');
@@ -85,6 +154,7 @@ window.addEventListener('scroll', () => {
 window.addEventListener('pageshow', () => {
     cart = readCart();
     updateBadge();
+    renderMiniCart();
 });
 
 updateBadge();

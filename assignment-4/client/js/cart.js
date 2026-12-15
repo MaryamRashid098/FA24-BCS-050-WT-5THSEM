@@ -114,6 +114,10 @@ loadProducts()
         renderMiniCart();
     })
     .catch(error => console.error(error));
+    
+// Account icon goes to the login page
+const accountLink = document.querySelector('[aria-label="Account"]');
+if (accountLink) accountLink.href = 'login.html';
 
 // One listener handles every button, including cards created later from JSON
 document.addEventListener('click', event => {

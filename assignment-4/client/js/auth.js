@@ -26,7 +26,8 @@ authForm.addEventListener('submit', async event => {
         } else {
             localStorage.setItem('hb-token', result.token); // proof we are logged in
             localStorage.setItem('hb-user', result.user.name);
-            location.href = 'index.html';
+            const next = new URLSearchParams(location.search).get('next');
+            location.href = /^[a-z-]+\.html$/.test(next || '') ? next : 'index.html';
         }
     } catch {
         authMessage.textContent = 'Could not reach the server.';

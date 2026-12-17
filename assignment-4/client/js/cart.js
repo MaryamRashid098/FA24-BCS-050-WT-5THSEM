@@ -41,13 +41,14 @@ function updateBadge() {
     badge.hidden = count === 0;
 }
 
+// get products from express. used in all other js files. 
 async function loadProducts() {
     const response = await fetch('/api/products');
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);//only sees network failure. 500 or 401 still are "ok"
     return response.json();
 }
 
-// ----- Mini cart (from the midterm) -----
+// MINI CART - FROM MIDTERM.
 const bagLink = document.querySelector('.fa-bag-shopping').closest('a');
 document.getElementById('miniCart')?.remove(); // drop any old copy in the HTML
 
@@ -108,16 +109,44 @@ miniCart.addEventListener('click', event => {
     if (typeof renderCart === 'function') renderCart(); // keeps cart.html in step
 });
 
+
 loadProducts()
     .then(products => {
         miniProducts = products;
         renderMiniCart();
     })
     .catch(error => console.error(error));
-    
+
+// Account icon goes to the login page
 // Account icon goes to the login page
 const accountLink = document.querySelector('[aria-label="Account"]');
 if (accountLink) accountLink.href = 'login.html';
+
+// If logged in, show who it is next to the icon, with a log out link
+const savedToken = localStorage.getItem('hb-token');
+if (savedToken && accountLink) {
+    fetch('/api/auth/me', { headers: { Authorization: `Bearer ${savedToken}` } })
+        .then(response => {
+            if (response.status === 401) { // token expired or invalid
+                localStorage.removeItem('hb-token');
+                localStorage.removeItem('hb-user');
+                return;
+            }
+            const label = document.createElement('a');
+            label.href = '#';
+            label.className = 'd-none d-md-inline';
+            label.style.cssText = 'font-size:16px; font-weight:700; white-space:nowrap';
+            label.textContent = `HI, ${localStorage.getItem('hb-user')} | LOG OUT`.toUpperCase();
+            label.addEventListener('click', event => {
+                event.preventDefault();
+                localStorage.removeItem('hb-token');
+                localStorage.removeItem('hb-user');
+                location.href = 'index.html';
+            });
+            accountLink.after(label);
+        })
+        .catch(() => {}); // server off: just skip the label
+}
 
 // One listener handles every button, including cards created later from JSON
 document.addEventListener('click', event => {

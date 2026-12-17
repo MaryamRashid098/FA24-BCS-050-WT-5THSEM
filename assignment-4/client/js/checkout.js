@@ -1,4 +1,4 @@
-// checkout.html: regular-expression validation
+// checkout.html: regular-expression validation, then place the order through the API
 const form = document.querySelector('.checkout-form');
 const statusText = document.getElementById('orderStatus');
 const dateInput = document.getElementById('date');
@@ -40,8 +40,13 @@ fields.forEach(field => {
     });
 });
 
-form.addEventListener('submit', event => {
-    event.preventDefault(); // no backend yet
+function goToLogin() {
+    statusText.textContent = 'Please log in to place your order. Taking you to the login page...';
+    setTimeout(() => { location.href = 'login.html?next=checkout.html'; }, 1500);
+}
+
+form.addEventListener('submit', async event => {
+    event.preventDefault();
     statusText.textContent = '';
 
     const invalid = fields.filter(field => !validate(field));
@@ -54,8 +59,42 @@ form.addEventListener('submit', event => {
         return;
     }
 
-    cart = [];
-    saveCart();
-    form.reset();
-    statusText.textContent = 'Order placed. Thank you!';
+    const token = localStorage.getItem('hb-token');
+    if (!token) {
+        goToLogin();
+        return;
+    }
+
+    try {
+        const response = await fetch('/api/orders', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${token}` // proves who we are
+            },
+            body: JSON.stringify({
+                items: cart,                                    // [{ id, qty }]
+                details: Object.fromEntries(new FormData(form)) // name, email, phone...
+            })
+        });
+        const result = await response.json();
+
+        if (response.status === 401) { // token missing, wrong or expired
+            localStorage.removeItem('hb-token');
+            localStorage.removeItem('hb-user');
+            goToLogin();
+            return;
+        }
+        if (!response.ok) {
+            statusText.textContent = result.error;
+            return;
+        }
+
+        cart = [];
+        saveCart();
+        form.reset();
+        statusText.textContent = `Order placed! Total ${money(result.total)}. Order number: ${result.orderId}`;
+    } catch {
+        statusText.textContent = 'Could not reach the server.';
+    }
 });

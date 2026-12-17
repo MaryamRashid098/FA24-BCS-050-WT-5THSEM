@@ -1,5 +1,6 @@
 const mongoose = require('mongoose');
 
+// productSchema is an object of class Schema. 
 const productSchema = new mongoose.Schema({
     id: { type: String, required: true, unique: true },
     section: String,
@@ -16,4 +17,8 @@ const productSchema = new mongoose.Schema({
     swatches: [String]
 });
 
-module.exports = mongoose.model('Product', productSchema);
+
+// build product database tool
+const Product = mongoose.model('Product', productSchema);
+// put it in module's exports so other files get this when they require this file 
+module.exports = Product 

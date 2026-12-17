@@ -43,3 +43,4 @@ app.use((error, req, res, next) => {
 mongoose.connect('mongodb://127.0.0.1:27017/hudabeauty')
     .then(() => app.listen(PORT, () => console.log(`Open http://localhost:${PORT}`)))
     .catch(error => console.error('Database connection failed:', error.message));
+    

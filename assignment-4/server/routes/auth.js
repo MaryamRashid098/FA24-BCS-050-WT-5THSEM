@@ -25,7 +25,8 @@ router.post('/register', async (req, res) => {
         return res.status(409).json({ error: 'That email is already registered' });
     }
 
-    const passwordHash = await bcrypt.hash(password, 10); // scramble the password
+
+    const passwordHash = await bcrypt.hash(password, 10); // scramble the password. 10 is cost factor. scramble password 2^10 times.
     await User.create({ name, email, passwordHash });
     res.status(201).json({ message: 'Account created' });
 });

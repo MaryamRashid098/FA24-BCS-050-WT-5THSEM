@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Products</title>
+  <style>body { font-family: sans-serif; padding: 2rem; }</style>
+</head>
+<body>
+  <h2>Products</h2>
+  <p id="status">Loading...</p>
+  <ul id="list"></ul>
+
+  <script>
+    const status = document.getElementById('status');
+    const list = document.getElementById('list');
+
+    fetch('/api/products')
+      .then(res => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
+      .then(products => {
+        status.textContent = '';
+        products.forEach(p => {
+          const li = document.createElement('li');
+          li.textContent = `${p.name} - Rs. ${p.price}`;
+          list.appendChild(li);
+        });
+      })
+      .catch(err => {
+        status.textContent = `Failed to load products: ${err.message}`;
+      });
+  </script>
+</body>
+</html>

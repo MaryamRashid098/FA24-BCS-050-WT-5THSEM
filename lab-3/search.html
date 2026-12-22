@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Live Search</title>
+  <style>body { font-family: sans-serif; padding: 2rem; }</style>
+</head>
+<body>
+  <h2>Product Search</h2>
+  <input type="text" id="search" placeholder="Search products...">
+  <ul id="list"></ul>
+  <p id="empty" hidden>No products found.</p>
+
+  <script>
+    const products = [
+      'Matte Lipstick', 'Liquid Foundation', 'Eyeshadow Palette', 'Mascara',
+      'Blush Powder', 'Concealer', 'Lip Gloss', 'Setting Spray',
+      'Highlighter', 'Eyeliner'
+    ];
+
+    const search = document.getElementById('search');
+    const list = document.getElementById('list');
+    const empty = document.getElementById('empty');
+
+    function render(items) {
+      list.innerHTML = '';
+      items.forEach(name => {
+        const li = document.createElement('li');
+        li.textContent = name;
+        list.appendChild(li);
+      });
+      empty.hidden = items.length > 0;
+    }
+
+    search.addEventListener('input', () => {
+      const term = search.value.trim().toLowerCase();
+      render(products.filter(p => p.toLowerCase().includes(term)));
+    });
+
+    render(products);
+  </script>
+</body>
+</html>

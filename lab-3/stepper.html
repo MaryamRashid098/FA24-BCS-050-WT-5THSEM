@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Quantity Stepper</title>
+  <style>
+    body { font-family: sans-serif; padding: 2rem; }
+    button { width: 2rem; height: 2rem; }
+    #qty { display: inline-block; width: 3rem; text-align: center; }
+  </style>
+</head>
+<body>
+  <h2>Quantity Stepper</h2>
+  <button type="button" id="minus">−</button>
+  <span id="qty">1</span>
+  <button type="button" id="plus">+</button>
+
+  <script>
+    const qtyEl = document.getElementById('qty');
+    const minus = document.getElementById('minus');
+    let qty = 1;
+
+    function update() {
+      qtyEl.textContent = qty;
+      minus.disabled = qty === 1;
+    }
+
+    minus.addEventListener('click', () => {
+      if (qty > 1) qty--;
+      update();
+    });
+
+    document.getElementById('plus').addEventListener('click', () => {
+      qty++;
+      update();
+    });
+
+    update();
+  </script>
+</body>
+</html>

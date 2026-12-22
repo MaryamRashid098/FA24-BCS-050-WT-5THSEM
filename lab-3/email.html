@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Email Validation</title>
+  <style>
+    body { font-family: sans-serif; padding: 2rem; }
+    .valid { color: green; }
+    .invalid { color: red; }
+  </style>
+</head>
+<body>
+  <h2>Email Validation</h2>
+  <input type="text" id="email" placeholder="you@example.com">
+  <span id="msg"></span>
+
+  <script>
+    const email = document.getElementById('email');
+    const msg = document.getElementById('msg');
+    const pattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+    email.addEventListener('input', () => {
+      if (email.value === '') {
+        msg.textContent = '';
+        msg.className = '';
+      } else if (pattern.test(email.value)) {
+        msg.textContent = '✔ Valid email';
+        msg.className = 'valid';
+      } else {
+        msg.textContent = '✖ Enter a valid email address';
+        msg.className = 'invalid';
+      }
+    });
+  </script>
+</body>
+</html>

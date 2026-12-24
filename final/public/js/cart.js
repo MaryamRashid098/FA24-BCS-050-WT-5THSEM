@@ -69,8 +69,8 @@ cartWrap.insertAdjacentHTML('beforeend', `
         <h4>Your bag</h4>
         <ul></ul>
         <p class="cart-total">Total: <strong></strong></p>
-        <a href="checkout.html" class="cart-checkout">CHECKOUT</a>
-        <a href="cart.html" style="display:block; margin-top:8px; text-align:center; color:#000; text-decoration:underline">View / edit bag</a>
+        <a href="/checkout.html" class="cart-checkout">CHECKOUT</a>
+        <a href="/cart.html" style="display:block; margin-top:8px; text-align:center; color:#000; text-decoration:underline">View / edit bag</a>
     </div>`);
 
 const miniCart = document.getElementById('miniCart');
@@ -119,7 +119,7 @@ loadProducts()
 
 // Account icon goes to the login page
 const accountLink = document.querySelector('[aria-label="Account"]');
-if (accountLink) accountLink.href = 'login.html';
+if (accountLink) accountLink.href = '/login.html';
 
 // If logged in, show who it is next to the icon, with a log out link
 const savedToken = localStorage.getItem('hb-token');
@@ -140,7 +140,7 @@ if (savedToken && accountLink) {
                 event.preventDefault();
                 localStorage.removeItem('hb-token');
                 localStorage.removeItem('hb-user');
-                location.href = 'index.html';
+                location.href = '/';
             });
             accountLink.after(label);
         })

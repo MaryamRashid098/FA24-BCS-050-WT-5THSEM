@@ -20,6 +20,7 @@ function saveCart() {
 }
 
 const money = amount => `$${amount.toFixed(2)}`;
+const esc = text => String(text ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const qtyOf = id => cart.find(item => item.id === id)?.qty ?? 0;
 
 function setQty(id, qty) {
@@ -87,7 +88,7 @@ function renderMiniCart() {
     miniCart.querySelector('ul').innerHTML = lines.length
         ? lines.map(({ id, name, price, qty }) => `
             <li>
-                <span class="item-name">${name} × ${qty}</span>
+                <span class="item-name">${esc(name)} × ${qty}</span>
                 <span>${money(price * qty)}</span>
                 <button type="button" class="remove-btn" data-mini-remove="${id}">Remove</button>
             </li>`).join('')

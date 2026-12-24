@@ -5,5 +5,19 @@
     <form method="post" action="/admin/logout" class="text-end"><button class="btn btn-outline-dark btn-sm">Logout</button></form>
   <% } %>
   <h1>Admin: products</h1>
+  <% if (message) { %><div class="alert alert-success"><%= message %></div><% } %>
+  <a class="btn btn-dark mb-3" href="/admin/products/new">Add new product</a>
+  <div class="table-responsive"><table class="table align-middle">
+    <tr><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th>Actions</th></tr>
+    <% products.forEach(p => { %>
+      <tr>
+        <td><%= p.name %></td><td><%= p.category %></td><td>$<%= p.price.toFixed(2) %></td><td><%= p.stock %></td>
+        <td class="d-flex gap-2">
+          <a class="btn btn-sm btn-outline-dark" href="/admin/products/<%= p._id %>/edit">Edit</a>
+          <form method="post" action="/admin/products/<%= p._id %>/delete"><button class="btn btn-sm btn-danger">Delete</button></form>
+        </td>
+      </tr>
+    <% }) %>
+  </table></div>
 </main>
 <%- include('../partials/footer') %>

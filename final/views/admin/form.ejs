@@ -1,0 +1,30 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<main class="container py-4" style="max-width:640px">
+  <% if (isAdmin) { %>
+    <form method="post" action="/admin/logout" class="text-end"><button class="btn btn-outline-dark btn-sm">Logout</button></form>
+  <% } %>
+  <h1><%= heading %></h1>
+  <% if (errors.length) { %>
+    <div class="alert alert-danger"><ul class="mb-0"><% errors.forEach(e => { %><li><%= e %></li><% }) %></ul></div>
+  <% } %>
+  <form method="post" action="<%= action %>" novalidate>
+    <label class="form-label">Name</label>
+    <input class="form-control mb-2" name="name" value="<%= values.name %>">
+    <label class="form-label">Price</label>
+    <input class="form-control mb-2" name="price" value="<%= values.price %>">
+    <label class="form-label">Category</label>
+    <select class="form-select mb-2" name="category">
+      <option value="">Choose...</option>
+      <% categories.forEach(c => { %><option value="<%= c %>" <%= c === values.category ? 'selected' : '' %>><%= c %></option><% }) %>
+    </select>
+    <label class="form-label">Image (file name in public/ or a URL)</label>
+    <input class="form-control mb-2" name="image" value="<%= values.image %>">
+    <label class="form-label">Description</label>
+    <textarea class="form-control mb-2" name="description"><%= values.description %></textarea>
+    <label class="form-label">Stock</label>
+    <input class="form-control mb-3" name="stock" value="<%= values.stock %>">
+    <button class="btn btn-dark">Save</button> <a href="/admin/products">Cancel</a>
+  </form>
+</main>
+<%- include('../partials/footer') %>

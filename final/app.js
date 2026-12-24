@@ -16,7 +16,18 @@ app.use((req, res, next) => {
 });
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
-// [SESSION]
+app.use(require('express-session')({
+    secret: process.env.SESSION_SECRET,
+    resave: false,
+    saveUninitialized: false,
+    cookie: { httpOnly: true, sameSite: 'lax' }
+}));
+app.use(require('connect-flash')());
+app.use((req, res, next) => {
+    res.locals.isAdmin = req.session.isAdmin === true;
+    next();
+});
+app.use('/admin', require('./routes/admin'));
 app.use('/', require('./routes/shop'));
 app.use(express.static(path.join(__dirname, 'public')));
 app.use('/api/auth', require('./routes/auth'));

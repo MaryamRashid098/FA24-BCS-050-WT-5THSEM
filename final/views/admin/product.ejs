@@ -1,0 +1,9 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<main class="container py-4">
+  <% if (isAdmin) { %>
+    <form method="post" action="/admin/logout" class="text-end"><button class="btn btn-outline-dark btn-sm">Logout</button></form>
+  <% } %>
+  <h1>Admin: products</h1>
+</main>
+<%- include('../partials/footer') %>

@@ -33,7 +33,6 @@ app.use(express.static(path.join(__dirname, 'public')));
 app.use('/api/auth', require('./routes/auth'));
 app.use('/api/products', require('./routes/api'));
 
-// [ERRORS]
 app.use((req, res) => res.status(404).render('404', { title: 'Not found', heading: 'Page not found' }));
 
 app.use((error, req, res, next) => {
@@ -43,7 +42,6 @@ app.use((error, req, res, next) => {
     res.status(500).render('500', { title: 'Error' });
 });
 
-// [CONNECT]
 if (!process.env.MONGO_URI) {
     console.error('MONGO_URI is missing. Copy .env.example to .env');
     process.exit(1);

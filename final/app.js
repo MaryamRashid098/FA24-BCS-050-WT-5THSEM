@@ -1,4 +1,4 @@
-// [ENV]
+require('dotenv').config({ quiet: true });
 const path = require('path');
 const express = require('express');
 const mongoose = require('mongoose');
@@ -29,6 +29,16 @@ app.use((error, req, res, next) => {
 });
 
 // [CONNECT]
-mongoose.connect('mongodb://127.0.0.1:27017/hudabeauty')
-    .then(() => app.listen(PORT, () => console.log(`Open http://localhost:${PORT}`)))
-    .catch(error => console.error('Database connection failed:', error.message));
+if (!process.env.MONGO_URI) {
+    console.error('MONGO_URI is missing. Copy .env.example to .env');
+    process.exit(1);
+}
+mongoose.connect(process.env.MONGO_URI, { serverSelectionTimeoutMS: 5000 })
+    .then(() => {
+        console.log('Connected to MongoDB');
+        app.listen(PORT, () => console.log(`Open http://localhost:${PORT}`));
+    })
+    .catch(error => {
+        console.error('Could not connect to MongoDB. Check that it is running and MONGO_URI is correct:', error.message);
+        process.exit(1);
+    });

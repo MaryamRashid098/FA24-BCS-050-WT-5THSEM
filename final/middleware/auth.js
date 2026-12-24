@@ -1,6 +1,6 @@
 const jwt = require('jsonwebtoken');
 
-const JWT_SECRET = process.env.JWT_SECRET || 'hudabeauty-dev-secret';
+const JWT_SECRET = process.env.JWT_SECRET;
 
 // Middleware: lets a request through only if it carries a valid token
 // basically says u can access this page only if ur logged in. 

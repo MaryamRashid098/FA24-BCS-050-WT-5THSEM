@@ -23,9 +23,13 @@ app.use('/api/auth', require('./routes/auth'));
 app.use('/api/products', require('./routes/api'));
 
 // [ERRORS]
+app.use((req, res) => res.status(404).render('404', { title: 'Not found', heading: 'Page not found' }));
+
 app.use((error, req, res, next) => {
     console.error(error);
-    res.status(500).send('Something went wrong');
+    if (res.headersSent) return next(error);
+    if (req.originalUrl.startsWith('/api')) return res.status(error.status || 500).json({ error: 'Something went wrong' });
+    res.status(500).render('500', { title: 'Error' });
 });
 
 // [CONNECT]

@@ -1,0 +1,21 @@
+<div class="col">
+  <article class="p-card">
+    <% if (product.badge) { %><span class="p-badge"><%= product.badge %></span><% } %>
+    <a href="/products/<%= product._id %>" class="p-img"><img src="<%= imageUrl(product.image) %>" alt="<%= product.name %>"></a>
+    <% if (product.savePill) { %><span class="save-pill"><%= product.savePill %></span><% } %>
+    <h3 class="p-title"><a href="/products/<%= product._id %>"><%= product.name %></a></h3>
+    <p class="p-price">$<%= product.price.toFixed(2) %>
+      <% if (product.oldPrice) { %><s>$<%= product.oldPrice.toFixed(2) %></s><% } %></p>
+    <% if (product.stock === 0) { %><p class="text-danger fw-bold">Out of stock</p>
+    <% } else if (product.stock < L) { %><p class="text-warning fw-bold">Low stock</p><% } %>
+    <% if (product.swatches.length) { %><div class="p-swatches">
+      <% product.swatches.forEach(s => { %>
+        <% if (s === '+') { %><span class="sw sw-more">+</span>
+        <% } else if (s.startsWith('#')) { %><span class="sw" style="background:<%= s %>"></span>
+        <% } else { %><img class="sw" src="<%= s %>" alt=""><% } %>
+      <% }) %>
+    </div><% } %>
+    <% if (product.rating) { %><p class="p-rating"><span class="stars">★★★★★</span> <%= product.rating.toFixed(1) %> (<%= product.reviews %>)</p><% } %>
+    <button type="button" class="p-btn" data-add="<%= product.id %>" <%= product.stock === 0 ? 'disabled' : '' %>>ADD TO BAG</button>
+  </article>
+</div>
